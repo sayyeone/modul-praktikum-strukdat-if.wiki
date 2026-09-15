@@ -428,9 +428,3 @@ Nilai celcius? 10
 ```
 
 Deklarasi fungsi (`float ctof(float celcius);`) diletakkan sebelum `main()`, sedangkan definisinya (isi lengkap fungsi) diletakkan setelah `main()` bukan tanpa alasan, melainkan karena compiler memproses kode secara berurutan dari atas ke bawah, sehingga `main()` perlu sudah "mengenal" `ctof` sebelum memanggilnya, meski isi lengkap fungsinya baru didefinisikan belakangan.
-
-## 1.11 Latihan
-
-1. Buat program menerima dua bilangan bertipe `float`, keluarkan hasil penjumlahan, pengurangan, perkalian, dan pembagian.
-2. Buat program menerima input angka (0–100) dan mengeluarkan penulisan angka tersebut dalam bentuk kata.
-3. *(soal lanjutan belum lengkap pada dokumen sumber)*
