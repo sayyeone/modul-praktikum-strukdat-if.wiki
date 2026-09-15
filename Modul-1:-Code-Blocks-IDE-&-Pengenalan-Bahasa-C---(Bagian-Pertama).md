@@ -1,5 +1,3 @@
-# Modul 1 Pengenalan C++ dan Instalasi Environment
-
 ## 1.1 Instalasi Environment (VSCode + MinGW)
 
 Sebelumnya, praktikum struktur data menggunakan Code::Blocks sebagai IDE. Pada modul ini, environment diganti ke **VSCode**, karena lebih ringan, lebih fleksibel untuk berbagai bahasa, dan lebih banyak dipakai di industri sehingga terbiasa dengan tool ini juga bermanfaat di luar konteks perkuliahan. VSCode sendiri bukan compiler, jadi tetap dibutuhkan compiler terpisah (MinGW-w64) agar kode C++ bisa di-compile dan dijalankan.
