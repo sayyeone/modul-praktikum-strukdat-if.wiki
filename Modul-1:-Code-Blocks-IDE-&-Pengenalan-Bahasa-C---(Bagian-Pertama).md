@@ -12,13 +12,7 @@ Compiler diinstal melalui MSYS2, bukan installer MinGW standalone, karena MSYS2 
 
 1. Unduh dan install MSYS2 dari [msys2.org](https://www.msys2.org)
 2. Buka terminal **MSYS2 UCRT64** dari start menu
-3. Jalankan perintah berikut untuk instalasi compiler:
-
-```
-pacman -S mingw-w64-ucrt-x86_64-gcc
-```
-
-4. Tambahkan folder `bin` compiler (default: `C:\msys64\ucrt64\bin`) ke **Environment Variables > Path**, agar perintah `g++` dapat dipanggil dari terminal manapun bukan hanya dari dalam MSYS2.
+3. Tambahkan folder `bin` compiler (default: `C:\msys64\ucrt64\bin`) ke **Environment Variables > Path**, agar perintah `g++` dapat dipanggil dari terminal manapun bukan hanya dari dalam MSYS2.
 
 ### 1.1.3 Verifikasi Instalasi
 
