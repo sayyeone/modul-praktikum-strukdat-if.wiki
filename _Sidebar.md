@@ -5,7 +5,7 @@
 * [Modul 1: Pengenalan IDE & Bahasa C++ (Bagian Pertama)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-1:-Code-Blocks-IDE-&-Pengenalan-Bahasa-C---(Bagian-Pertama))
 ### BAGIAN II: REVIEW PENGENALAN PEMROGRAMAN
  
-* [Modul 2: Pengenalan Bahasa C++ (Bagian Kedua)](https://github.com/USERNAME/REPO/wiki/Modul-2:-Pengenalan-Bahasa-C++-Bagian-Kedua)
+* [Modul 2: Pengenalan Bahasa C++ (Bagian Kedua)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-2:-Pengenalan-Bahasa-C---(Bagian-Kedua))
 ## BAGIAN III: ABSTRACT DATA TYPE
  
 * [Modul 3: Abstract Data Type (ADT)](https://github.com/USERNAME/REPO/wiki/Modul-3:-Abstract-Data-Type)
