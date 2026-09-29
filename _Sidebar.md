@@ -8,7 +8,7 @@
 * [Modul 2: Pengenalan Bahasa C++ (Bagian Kedua)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-2:-Pengenalan-Bahasa-C---(Bagian-Kedua))
 ## BAGIAN III: ABSTRACT DATA TYPE
  
-* [Modul 3: Abstract Data Type (ADT)](https://github.com/USERNAME/REPO/wiki/Modul-3:-Abstract-Data-Type)
+* [Modul 3: Abstract Data Type (ADT)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-3:-Abstract-Data-Type-(ADT))
 ### BAGIAN IV: LINKED LIST
  
 * [Modul 4: Singly Linked List (Bagian Pertama)](https://github.com/USERNAME/REPO/wiki/Modul-4:-Singly-Linked-List-Bagian-Pertama)
