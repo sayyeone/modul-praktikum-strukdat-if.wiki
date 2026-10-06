@@ -1,3 +1,5 @@
+# Modul 4 Singly Linked List (Bagian Pertama)
+
 **Tujuan Praktikum:**
 1. Memahami penggunaan linked list dengan pointer dan operator-operatornya dalam program
 2. Memahami operasi-operasi dasar dalam linked list
@@ -34,10 +36,9 @@ Secara umum, operasi-operasi dasar ADT pada linked list meliputi: penciptaan/ini
 Singly linked list adalah model linked list yang hanya memiliki satu arah pointer setiap elemen hanya tahu elemen berikutnya, tidak tahu elemen sebelumnya. Setiap elemen (*node*) terdiri dari dua bagian:
 
 ```
-+-------+---------+
-| info  |  next   |
-+-------+---------+
-  ^data      ^penunjuk ke node berikutnya
++------+------+
+| info | next |
++------+------+
 ```
 
 - **info** data utama yang disimpan node tersebut
@@ -56,26 +57,24 @@ Istilah-istilah penting:
 - **nil/NULL** penanda "tidak menunjuk ke mana-mana", dipakai sebagai tanda akhir list
 - **node/simpul/elemen** satu unit penyimpanan data dalam list
 
-List kosong digambarkan sebagai `first` yang langsung menunjuk ke `nil`:
+List kosong `first` langsung menunjuk `nil`:
 
 ```
-first
-  |
-  v
-[nil]
++--------+
+| first  |----> NULL
++--------+
 ```
 
-List berisi 3 elemen digambarkan sebagai rangkaian node yang saling terhubung lewat `next`, dengan node terakhir menunjuk `nil`:
+List berisi 2 elemen (node A dan node B), saling terhubung lewat `next`, node terakhir menunjuk `NULL`:
 
 ```
-first
-  |
-  v
-+------+------+     +------+------+     +------+------+
-| info | next-|---->| info | next-|---->| info | next-|----> nil
-+------+------+     +------+------+     +------+------+
-   Elemen 1             Elemen 2             Elemen 3
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+
 ```
+
+Catatan membaca diagram: tanda `*` di kolom `next` berarti "berisi alamat ke node berikutnya" (ditunjukkan oleh anak panah `--->`), bukan nilai `*` secara harfiah. Semua diagram pada modul ini mengikuti pola yang sama kotak kiri (`info`) berisi data, kotak kanan (`next`) berisi panah ke node berikutnya.
 
 ### Deklarasi Struktur Data
 
@@ -174,24 +173,29 @@ Dua fungsi ini sengaja dipisah `newMahasiswa` hanya membentuk *data*-nya (`infot
 
 ### Insert Last
 
-Memasukkan elemen baru di **akhir** list node terakhir yang sebelumnya menunjuk `nil` diarahkan ke node baru, dan node baru itulah yang menunjuk `nil`.
+Memasukkan elemen baru di **akhir** list node terakhir yang sebelumnya menunjuk `NULL` diarahkan ke node baru, dan node baru itulah yang menunjuk `NULL`.
+
+**Sebelum** list berisi node A dan node B. Pointer bantu `x` menyusuri list mulai dari `first` sampai berhenti di node B (karena `next` milik B bernilai `NULL`). Node `p` sudah dialokasikan tapi belum tersambung ke list:
 
 ```
-Sebelum:
-first
-  |
-  v
-[A]->[B]->[C]->nil
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |   <- x berhenti di sini
+               +------+------+     +------+------+
 
-x = first(L);
-selama next(x) != nil:  x = next(x);     <- x berhenti di elemen terakhir, [C]
-next(x) = p;                              <- [C] diarahkan ke elemen baru
++------+------+
+| info | next |---> NULL     <- node p (baru, belum tersambung)
+|  p   |  *   |
++------+------+
+```
 
-Sesudah:
-first
-  |
-  v
-[A]->[B]->[C]->[p]->nil
+**Sesudah** baris kode `next(x) = p;` dijalankan, sehingga node B diarahkan ke node p, dan node p menjadi elemen akhir yang baru:
+
+```
++--------+     +------+------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |     |  p   |  *   |
+               +------+------+     +------+------+     +------+------+
 ```
 
 ```cpp
@@ -236,6 +240,31 @@ Penelusuran dilakukan dengan pointer bantu `p` yang bergerak dari `first` menuju
 
 ### Delete First
 
+Mengambil elemen pertama `first` dialihkan ke node kedua, node pertama lama dilepas lewat pointer `p`.
+
+**Sebelum** list berisi node A dan node B:
+
+```
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+
+```
+
+**Sesudah** `p = first(L);` lalu `first(L) = next(p);` dijalankan. Pointer `p` sekarang menunjuk node A yang sudah terlepas dari list, dan `first` sudah pindah ke node B:
+
+```
++--------+     +------+------+
+| first  |---->| info | next |---> NULL
++--------+     |  B   |  *   |
+               +------+------+
+
++--------+     +------+------+
+|   p    |---->| info | next |---> NULL    <- node A, terpisah dari list
++--------+     |  A   |  *   |
+               +------+------+
+```
+
 ```cpp
 void deleteFirst(List &L, address &p){
     if (first(L) == nil){
@@ -249,24 +278,31 @@ void deleteFirst(List &L, address &p){
 
 ### Delete Last
 
+Mengambil elemen terakhir memerlukan dua pointer bantu: `p` yang berhenti di elemen terakhir, dan `q` yang berhenti di elemen sebelumnya.
+
+**Sebelum** `p` menyusuri list sampai berhenti di node B (karena `next` milik B bernilai `NULL`), sementara `q` berhenti satu langkah sebelumnya, di node A:
+
 ```
-Sebelum:
-first
-  |
-  v
-[A]->[B]->[C]->nil
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+
+                    ^                   ^
+                    q                   p
+```
 
-p = first(L);
-selama next(p) != nil:  q = p; p = next(p);   <- p berhenti di elemen terakhir [C], q di elemen sebelumnya [B]
-next(q) = nil;                                  <- [B] jadi elemen akhir yang baru
+**Sesudah** `next(q) = nil;` dijalankan, sehingga node A menjadi elemen akhir yang baru, dan node B terlepas lewat pointer `p`:
 
-Sesudah:
-first
-  |
-  v
-[A]->[B]->nil
+```
++--------+     +------+------+
+| first  |---->| info | next |---> NULL
++--------+     |  A   |  *   |
+               +------+------+
 
-p (terpisah) -> [C] -> nil
++--------+     +------+------+
+|   p    |---->| info | next |---> NULL    <- node B, terpisah dari list
++--------+     |  B   |  *   |
+               +------+------+
 ```
 
 ```cpp
@@ -451,10 +487,27 @@ Operasi dasar (insert last, delete first/last, view) sudah diimplementasikan pen
 
 Kebalikan dari insert last elemen baru diletakkan di **awal** list, bukan di akhir.
 
+**Sebelum** list berisi node A dan node B, node p baru belum tersambung:
+
 ```
-P = alokasi(X);  P->next = nil;
-P->next = L.first;
-L.first = P;
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+
+
++------+------+
+| info | next |---> NULL    <- node p (baru, belum tersambung)
+|  p   |  *   |
++------+------+
+```
+
+**Sesudah** `next(p) = first(L);` dijalankan dulu (p menunjuk ke node A yang lama), baru `first(L) = p;` (first dialihkan ke p):
+
+```
++--------+     +------+------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---->| info | next |---> NULL
++--------+     |  p   |  *   |     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+     +------+------+
 ```
 
 ```cpp
@@ -465,11 +518,38 @@ void insertFirst(List &L, address &p){
 }
 ```
 
-Ingat urutannya tidak boleh dibalik (sudah dibahas alasannya di bagian Insert First Modul 4 versi lengkap) jika `first(L)` diperbarui duluan sebelum `next(p)` diisi, list lama akan terputus dan tidak bisa diakses lagi.
+Ingat urutannya tidak boleh dibalik jika `first(L)` diperbarui duluan sebelum `next(p)` diisi, list lama akan terputus dan tidak bisa diakses lagi.
 
 ### B. Insert After
 
 Menyisipkan elemen baru setelah node tertentu, ditunjuk oleh pointer `prec` (singkatan dari *predecessor*).
+
+**Sebelum** `prec` menunjuk node A, node p baru belum tersambung:
+
+```
++--------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+
+                    ^
+                   prec
+
++------+------+
+| info | next |---> NULL    <- node p (baru, belum tersambung)
+|  p   |  *   |
++------+------+
+```
+
+**Sesudah** `next(p) = next(prec);` dijalankan dulu (p "mencuri" tujuan lama prec), baru `next(prec) = p;` (prec diarahkan ke p):
+
+```
++--------+     +------+------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  p   |  *   |     |  B   |  *   |
+               +------+------+     +------+------+     +------+------+
+                    ^
+                   prec
+```
 
 ```cpp
 void insertAfter(List &L, address p, address prec){
@@ -484,6 +564,33 @@ Coba gambar dulu di kertas sebelum menulis kode posisi awal, posisi tengah prose
 ### C. Delete After
 
 Menghapus node yang berada tepat setelah node tertentu yang ditunjuk `prec`.
+
+**Sebelum** list berisi 3 node agar node yang dihapus dan sisanya terlihat jelas. `prec` menunjuk node A, target hapus adalah node B:
+
+```
++--------+     +------+------+     +------+------+     +------+------+
+| first  |---->| info | next |---->| info | next |---->| info | next |---> NULL
++--------+     |  A   |  *   |     |  B   |  *   |     |  C   |  *   |
+               +------+------+     +------+------+     +------+------+
+                    ^
+                   prec
+```
+
+**Sesudah** `p = next(prec);` dijalankan dulu (simpan node B lewat p), baru `next(prec) = next(p);` (prec dilompatkan langsung ke node C):
+
+```
++--------+     +------+------+                       +------+------+
+| first  |---->| info | next |---------------------->| info | next |---> NULL
++--------+     |  A   |  *   |                        |  C   |  *   |
+               +------+------+                        +------+------+
+                    ^
+                   prec
+
++--------+     +------+------+
+|   p    |---->| info | next |---> NULL    <- node B, terpisah dari list
++--------+     |  B   |  *   |
+               +------+------+
+```
 
 ```cpp
 void deleteAfter(List &L, address prec, address &p){
@@ -522,4 +629,5 @@ Setelah fungsi-fungsi di atas diisi, coba rangkai sendiri skenario berikut di `m
 
 - Gaya kode pada modul ini memakai macro (`first(L)`, `next(P)`, `info(P)`, `nil`) alih-alih notasi `L.first` / `P->next` langsung mengikuti gaya referensi yang diberikan, karena lebih dekat dengan notasi algoritma dan lebih ringkas dibaca berulang kali dalam satu fungsi.
 - Contoh kasus dipakai data mahasiswa (NIM, nama) bukan data masakan mengikuti kasus yang sudah dipakai sejak Modul 3, agar konsisten dengan modul-modul sebelumnya.
-- Operasi yang ditekankan pada modul ini dibatasi ke yang paling dasar: buat list, insert last, delete first/last, dan tampil. Operasi insert after, delete after, dan update tetap disinggung di bagian 4.5 sebagai pengantar ke Modul 5, tanpa detail implementasi penuh.v
+- Diagram memori ditulis memakai karakter ASCII polos (`+`, `-`, `|`, `<`, `>`, `^`) dengan lebar kotak tetap, bukan karakter garis Unicode karena karakter Unicode sering dirender berbeda lebar di font/perangkat berbeda, sehingga kotaknya terlihat "mencong" saat ditampilkan. ASCII polos lebih konsisten lurus di berbagai editor dan tampilan.
+- Operasi yang ditekankan pada modul ini dibatasi ke yang paling dasar: buat list, insert last, delete first/last, dan tampil. Operasi insert after, delete after, dan update tetap disinggung di bagian 4.5 sebagai pengantar ke Modul 5, tanpa detail implementasi penuh.
