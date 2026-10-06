@@ -1,5 +1,3 @@
-# Modul 4 Singly Linked List (Bagian Pertama)
-
 **Tujuan Praktikum:**
 1. Memahami penggunaan linked list dengan pointer dan operator-operatornya dalam program
 2. Memahami operasi-operasi dasar dalam linked list
