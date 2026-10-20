@@ -123,6 +123,8 @@ bool empty(List L){
 }
 ```
 
+Fungsi ini dipakai oleh fungsi-fungsi lain untuk mengecek list kosong bukan dengan membandingkan `L.first == nullptr` langsung di tiap fungsi agar maksud pengecekan terbaca dari namanya (`empty(L)` jelas berarti "apakah list kosong?"), dan agar jika cara menandai list kosong suatu saat berubah, cukup satu fungsi ini yang diubah, bukan semua fungsi yang melakukan pengecekan.
+
 **C. Pembuatan Node Baru `newNode`**
 
 ```cpp
@@ -192,7 +194,7 @@ Langkahnya ada empat: alokasikan node baru (`newNode`), sambungkan `prev` node b
 
 ```cpp
 void insertLast(List &L, elmlist* p){
-    if (L.first == nullptr){
+    if (empty(L)){
         L.first = p;     // list kosong -> node baru jadi node pertama sekaligus terakhir
         L.last = p;
     } else {
@@ -213,24 +215,26 @@ Doubly list bisa ditampilkan dari dua arah. **Maju** memakai `first` dan `next`,
 
 ```cpp
 void showAll(List L){
-    elmlist* p = L.first;
-    if (p == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
-    }
-    while (p != nullptr){
-        cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
-        p = p->next;
+    } else {
+        elmlist* p = L.first;
+        while (p != nullptr){
+            cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
+            p = p->next;
+        }
     }
 }
 
 void showAllReverse(List L){
-    elmlist* p = L.last;
-    if (p == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
-    }
-    while (p != nullptr){
-        cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
-        p = p->prev;
+    } else {
+        elmlist* p = L.last;
+        while (p != nullptr){
+            cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
+            p = p->prev;
+        }
     }
 }
 ```
@@ -277,7 +281,7 @@ Mengambil node pertama `first` dialihkan ke node kedua, dan node kedua itu harus
 
 ```cpp
 void deleteFirst(List &L, elmlist* &p){
-    if (L.first == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
     } else if (L.first == L.last){
         p = L.first;          // hanya ada satu node -> list menjadi kosong
@@ -332,7 +336,7 @@ Mengambil node terakhir. Pada singly list, operasi ini membutuhkan pointer bantu
 
 ```cpp
 void deleteLast(List &L, elmlist* &p){
-    if (L.first == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
     } else if (L.first == L.last){
         p = L.last;           // hanya ada satu node -> list menjadi kosong
@@ -389,7 +393,7 @@ elmlist* newNode(string nama, string nim){
 }
 
 void insertLast(List &L, elmlist* p){
-    if (L.first == nullptr){
+    if (empty(L)){
         L.first = p;
         L.last = p;
     } else {
@@ -400,7 +404,7 @@ void insertLast(List &L, elmlist* p){
 }
 
 void deleteFirst(List &L, elmlist* &p){
-    if (L.first == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
     } else if (L.first == L.last){
         p = L.first;
@@ -415,7 +419,7 @@ void deleteFirst(List &L, elmlist* &p){
 }
 
 void deleteLast(List &L, elmlist* &p){
-    if (L.first == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
     } else if (L.first == L.last){
         p = L.last;
@@ -430,24 +434,26 @@ void deleteLast(List &L, elmlist* &p){
 }
 
 void showAll(List L){
-    elmlist* p = L.first;
-    if (p == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
-    }
-    while (p != nullptr){
-        cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
-        p = p->next;
+    } else {
+        elmlist* p = L.first;
+        while (p != nullptr){
+            cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
+            p = p->next;
+        }
     }
 }
 
 void showAllReverse(List L){
-    elmlist* p = L.last;
-    if (p == nullptr){
+    if (empty(L)){
         cout << "List kosong." << endl;
-    }
-    while (p != nullptr){
-        cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
-        p = p->prev;
+    } else {
+        elmlist* p = L.last;
+        while (p != nullptr){
+            cout << "NIM: " << p->info.nim << " - " << p->info.nama << endl;
+            p = p->prev;
+        }
     }
 }
 ```
@@ -652,3 +658,4 @@ Proses pencarian, update data, dan view data pada dasarnya sama dengan singly li
 - Fungsi dasar yang diimplementasikan penuh dibatasi pada operasi yang sama dengan Modul 4, ditambah `showAllReverse`. Insert first, insert after, delete after, insert before, dan delete before dijadikan latihan, karena polanya sama dan hanya berbeda pada pointer yang harus dirawat.
 - Contoh data `int` pada materi asli diganti data mahasiswa (nama dan NIM), agar konsisten dengan modul-modul sebelumnya.
 - Diagram ditulis memakai karakter ASCII polos dengan lebar kotak tetap, agar tampil lurus di berbagai editor dan perangkat.
+- Pengecekan list kosong pada `insertLast`, `deleteFirst`, `deleteLast`, `showAll`, dan `showAllReverse` memakai fungsi `empty(L)`, bukan perbandingan `L.first == nullptr` langsung di tiap fungsi.
