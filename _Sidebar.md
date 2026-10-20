@@ -13,7 +13,7 @@
  
 * [Modul 4: Singly Linked List (Bagian Pertama)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-4:-Singly-Linked-List-(Bagian-Pertama))
 * [Modul 5: Singly Linked List (Bagian Kedua)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-5:-Singly-Linked-List-(Bagian-Kedua))
-* [Modul 6: Doubly Linked List (Bagian Pertama)](https://github.com/USERNAME/REPO/wiki/Modul-6:-Doubly-Linked-List)
+* [Modul 6: Doubly Linked List (Bagian Pertama)](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-6:-Doubly-Linked-List-(Bagian-Pertama))
 * [Modul 10: Multi Linked List](https://github.com/USERNAME/REPO/wiki/Modul-10:-Multi-Linked-List)
 ### BAGIAN V: STACK & QUEUE
  
