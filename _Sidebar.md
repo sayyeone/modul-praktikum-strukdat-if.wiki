@@ -18,7 +18,7 @@
 ### BAGIAN V: STACK & QUEUE
  
 * [Modul 7: Stack](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-7:-Stack)
-* [Modul 8: Queue](https://github.com/USERNAME/REPO/wiki/Modul-8:-Queue)
+* [Modul 8: Queue](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-8:-Queue)
 * [Modul 9: Assessment Sub CLO 1 (SLL & DLL)](https://github.com/USERNAME/REPO/wiki/Modul-9:-Assessment-Sub-CLO-1)
 ### BAGIAN VI: TREE & GRAPH
  
