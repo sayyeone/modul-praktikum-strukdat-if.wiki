@@ -22,7 +22,7 @@
 * [Modul 9: Assessment Sub CLO 1 (SLL & DLL)](https://github.com/USERNAME/REPO/wiki/Modul-9:-Assessment-Sub-CLO-1)
 ### BAGIAN VI: TREE & GRAPH
  
-* [Modul 12: Tree](https://github.com/USERNAME/REPO/wiki/Modul-12:-Tree)
+* [Modul 12: Tree](hhttps://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-12:-Tree)
 * [Modul 14: Graph](https://github.com/USERNAME/REPO/wiki/Modul-14:-Graph)
 ### BAGIAN VII: TUGAS BESAR & ASSESSMENT
  
