@@ -323,7 +323,7 @@ Dengan penomoran seperti pada complete tree, min-heap memenuhi `R[i] ≤ R[2i]` 
 
 Praktikum ini difokuskan pada **Binary Search Tree**.
 
-## 12.7 Struktur Data — `Tree.h`
+## 12.7 Struktur Data `Tree.h`
 
 Gaya penulisan mengikuti modul-modul sebelumnya: tanpa `typedef` maupun macro, memakai `mhs` dan `elmTree*` langsung. Key yang dipakai untuk mengurutkan BST adalah **NIM**.
 
@@ -381,7 +381,7 @@ Prototype yang tersedia: `createTree`, `empty`, dan `newNode` seperti pada modul
 
 ## 12.8 Pembentukan Komponen-Komponen Tree
 
-**A. Pembentukan Tree — `createTree`**
+**A. Pembentukan Tree `createTree`**
 
 ```cpp
 void createTree(Tree &T){
@@ -391,7 +391,7 @@ void createTree(Tree &T){
 
 Tree kosong ditandai `root` bernilai `nullptr`. Jika `root` dibiarkan berisi alamat acak, `insertNode` pertama menganggap tree sudah berisi node dan menelusuri alamat sembarang, lalu program crash.
 
-**B. Pengecekan Tree — `empty`**
+**B. Pengecekan Tree `empty`**
 
 ```cpp
 bool empty(Tree T){
@@ -399,7 +399,7 @@ bool empty(Tree T){
 }
 ```
 
-**C. Pembuatan Node Baru — `newNode`**
+**C. Pembuatan Node Baru `newNode`**
 
 ```cpp
 elmTree* newNode(string nama, string nim){
@@ -423,7 +423,7 @@ Aturan memasukkan node ke BST:
 
 Gambar berikut menunjukkan insert `200`, lalu `500`, lalu `400` (node kuning adalah node yang baru dipasang):
 
-**Insert(200)** — tree kosong, `200` menjadi akar:
+**Insert(200)** tree kosong, `200` menjadi akar:
 
 ```mermaid
 flowchart TD
@@ -434,7 +434,7 @@ flowchart TD
     class n200 hl
 ```
 
-**Insert(500)** — `500 > 200`, sehingga masuk ke kanan `200`:
+**Insert(500)** `500 > 200`, sehingga masuk ke kanan `200`:
 
 ```mermaid
 flowchart TD
@@ -449,7 +449,7 @@ flowchart TD
     class n500 hl
 ```
 
-**Insert(400)** — `400 > 200` (ke kanan), lalu `400 < 500` (ke kiri `500`):
+**Insert(400)** `400 > 200` (ke kanan), lalu `400 < 500` (ke kiri `500`):
 
 ```mermaid
 flowchart TD
@@ -511,7 +511,7 @@ Jika NIM sudah ada, node ditolak dan fungsi mengembalikan `false`. Node `p` suda
 
 Empat key yang sama menghasilkan tree yang berbeda bentuk, tergantung urutan pemasukannya.
 
-Insert `100, 200, 300, 400` (urut naik) — setiap key baru lebih besar daripada semua key sebelumnya, sehingga selalu masuk ke kanan dan tree menjadi **rantai** bertinggi 3:
+Insert `100, 200, 300, 400` (urut naik) setiap key baru lebih besar daripada semua key sebelumnya, sehingga selalu masuk ke kanan dan tree menjadi **rantai** bertinggi 3:
 
 ```mermaid
 flowchart TD
@@ -533,7 +533,7 @@ flowchart TD
     classDef hid fill:none,stroke:none,color:none
 ```
 
-Insert `200, 100, 300, 400` — tree lebih seimbang dan bertinggi 2:
+Insert `200, 100, 300, 400` tree lebih seimbang dan bertinggi 2:
 
 ```mermaid
 flowchart TD
@@ -709,9 +709,9 @@ Perhatikan bahwa pesan "Tree kosong." **tidak** dicetak di dalam fungsi traversa
 
 ## 12.13 Program Lengkap (3 File)
 
-**Tree.h** — sudah dibahas pada bagian 12.7.
+**Tree.h** sudah dibahas pada bagian 12.7.
 
-**Tree.cpp** — implementasi semua fungsi:
+**Tree.cpp** implementasi semua fungsi:
 
 ```cpp
 #include "Tree.h"
@@ -783,7 +783,7 @@ void postOrder(elmTree* root){
 }
 ```
 
-**main.cpp** — program utama bergaya menu:
+**main.cpp** program utama bergaya menu:
 
 ```cpp
 #include "Tree.h"
@@ -905,11 +905,11 @@ g++ -g -fsanitize=address main.cpp Tree.cpp -o main && ./main
 
 Program akan melaporkan **memory leak** saat selesai jika tree masih berisi node, karena node tidak pernah di-`delete`. Laporan ini diharapkan untuk saat ini, dan akan diselesaikan pada latihan A.
 
-## 12.14 Latihan Tambahan — Coba Sendiri
+## 12.14 Latihan Tambahan Coba Sendiri
 
 Operasi dasar (insert, search, dan tiga traversal) sudah diimplementasikan penuh di atas. Operasi berikut sengaja **belum diisi**. Kerjakan sendiri dengan gaya yang sama, lalu tambahkan prototype-nya di `Tree.h`.
 
-### A. Menghapus Seluruh Tree — `deleteAll`
+### A. Menghapus Seluruh Tree `deleteAll`
 
 ```cpp
 void deleteAll(elmTree* &root){
@@ -943,7 +943,7 @@ int jumlahNode(elmTree* root){
 
 Nilai `tinggi` tree kosong sengaja `-1`, bukan `0`, agar rumus `1 + max(tinggi kiri, tinggi kanan)` otomatis menghasilkan 0 untuk daun, sesuai definisi tinggi pada bagian 12.5. Pada tree uji bagian 12.13 hasilnya `tinggi = 2` dan `jumlahNode = 5`. Pada rantai `100, 200, 300, 400` hasilnya `tinggi = 3`.
 
-### C. Menghapus Satu Node — `deleteNode`
+### C. Menghapus Satu Node `deleteNode`
 
 ```cpp
 bool deleteNode(elmTree* &root, string nim){
