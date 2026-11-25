@@ -23,7 +23,7 @@
 ### BAGIAN VI: TREE & GRAPH
  
 * [Modul 12: Tree](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-12:-Tree)
-* [Modul 14: Graph](https://github.com/USERNAME/REPO/wiki/Modul-14:-Graph)
+* [Modul 14: Graph](https://github.com/sayyeone/modul-praktikum-strukdat-if/wiki/Modul-14:-Graph)
 ### BAGIAN VII: TUGAS BESAR & ASSESSMENT
  
 * [Modul 11: Pendampingan Tugas Besar](https://github.com/USERNAME/REPO/wiki/Modul-11:-Pendampingan-Tugas-Besar)
